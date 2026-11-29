@@ -1,0 +1,9 @@
+{
+  "Name": "ps2exe",
+  "Version": "1.0.18",
+  "PackageSource": "https://www.powershellgallery.com/packages/ps2exe/1.0.18",
+  "UpstreamRepository": "https://github.com/MScholtes/PS2EXE",
+  "UpstreamCommit": "05c62615b33864c177f5de8e56e06e4c7f34adbb",
+  "CompilerSha256": "94613E703FA2EC67A01255E5917A056A9406FD31C557685B7AE76417F706A09A",
+  "License": "LICENSE"
+}

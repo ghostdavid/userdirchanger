@@ -52,7 +52,6 @@ Invoke-ps2exe -inputFile $sourcePath -outputFile $packageExePath `
     -description 'Migrate and restore Windows user shell folders' `
     -product 'UserDirChanger' `
     -version $fileVersion `
-    -UNICODEEncoding `
     -requireAdmin
 
 if (-not (Test-Path -LiteralPath $packageExePath -PathType Leaf)) {

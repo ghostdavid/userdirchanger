@@ -1,4 +1,4 @@
-# UserDirChanger 4.0.0
+# UserDirChanger 4.0.1
 
 `UserDirChanger.ps1` 是参考程序的 PowerShell 功能复刻，迁移桌面、文档、下载、音乐、图片和视频，提供完整注册表备份、还原和状态查询。收藏夹相关目录功能已移除。
 
@@ -21,7 +21,7 @@ pwsh -NoProfile -File .\UserDirChanger.ps1 -Action Migrate -TargetRoot 'D:\UserD
 pwsh -NoProfile -File .\UserDirChanger.ps1 -Action Migrate -TargetRoot 'D:\UserData'
 ```
 
-默认源目录与参考程序一致：`%SystemDrive%\Users\%USERNAME%`，默认目标为 `D:\UserData`。实际修改前，终端会显示可能变更结果并持续等待输入；只有输入 `Y`、`Yes` 或 `是` 才继续，其他输入或直接按 Enter 均取消。`-Force` 仅供用户主动自动化时跳过确认。
+默认源目录与参考程序一致：`%SystemDrive%\Users\%USERNAME%`，默认目标为 `D:\UserData`。实际修改前，终端会显示可能变更结果并持续等待输入；只有输入 `Y`、`Yes`（不区分大小写）或 `是` 才继续，其他输入或直接按 Enter 均取消。`-Force` 仅供用户主动自动化时跳过确认。
 
 所有确认、状态、错误和执行过程均在终端显示，包括 Robocopy 文件列表、进度和汇总。打包 EXE 在交互运行结束时等待按 Enter 关闭；显式 `-Force` 或重定向输入时不等待。
 
@@ -47,7 +47,7 @@ pwsh -NoProfile -File .\UserDirChanger.ps1 -Action Migrate -TargetRoot 'D:\UserD
 pwsh -NoProfile -File .\UserDirChanger.ps1 -Action Restore -BackupPath 'D:\UserData\UserDirChanger_Backups.reg'
 ```
 
-还原会在 `%SystemDrive%\Users\%USERNAME%` 创建六类默认目录，导入完整备份并默认重启 Explorer，**不会自动搬回用户文件**。可用 `-RestoreProfileRoot <路径>` 显式改变恢复父目录。实际还原前，终端会显示这些变更及独立工具自删除结果，必须明确输入 `Y`、`Yes` 或 `是` 才继续。
+还原会在 `%SystemDrive%\Users\%USERNAME%` 创建六类默认目录，导入完整备份并默认重启 Explorer，**不会自动搬回用户文件**。可用 `-RestoreProfileRoot <路径>` 显式改变恢复父目录。实际还原前，终端会显示这些变更及独立工具自删除结果，必须明确输入 `Y`、`Yes`（不区分大小写）或 `是` 才继续。
 
 目标目录中的 `UserDirChanger还原工具.ps1` 或 `UserDirChanger还原工具.exe` 默认以 Restore 运行，优先使用同目录备份，成功后延时自删除，对应参考独立还原工具。
 

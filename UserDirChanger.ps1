@@ -22,7 +22,7 @@ if ($Force) {
     $ConfirmPreference = 'None'
 }
 
-$script:Version = '4.0.0'
+$script:Version = '4.0.1'
 $script:PackagerRoot = Get-Variable -Name ScriptRoot -ValueOnly -ErrorAction SilentlyContinue
 $script:IsPackaged = -not [string]::IsNullOrWhiteSpace($script:PackagerRoot) -and [string]::IsNullOrWhiteSpace($PSScriptRoot)
 if ($script:IsPackaged) {
@@ -539,7 +539,7 @@ function Read-UserConfirmation {
 
     Write-Host ''
     Write-Host $Text
-    $answer = Read-Host '请输入 Y 或 Yes 确认执行，其他输入或直接按 Enter 取消'
+    $answer = Read-Host '请输入 Y、Yes 或 是（Y/Yes 不区分大小写）确认执行，其他输入或直接按 Enter 取消'
     return ([string]$answer).Trim() -in @('Y', 'Yes', '是')
 }
 
@@ -765,7 +765,7 @@ function Invoke-Main {
                     '- 不会自动搬回旧用户目录中的文件。'
                     '- 独立还原工具成功后会删除自身副本。'
                     ''
-                    '只有输入 Y、Yes 或 是 才会执行；其他输入或直接按 Enter 均取消。'
+                    '只有输入 Y、Yes（不区分大小写）或“是”才会执行；其他输入或直接按 Enter 均取消。'
                 ) -join [Environment]::NewLine
                 if (-not (Read-UserConfirmation -Text $restoreConfirmation)) {
                     Show-UserMessage -Text '已取消，未还原用户文件夹。'
@@ -807,7 +807,7 @@ function Invoke-Main {
                     '- 在目标目录创建注册表备份、还原工具和防删除标记。'
                     "- $migrationExplorerResult"
                     ''
-                    '只有输入 Y、Yes 或 是 才会执行；其他输入或直接按 Enter 均取消。'
+                    '只有输入 Y、Yes（不区分大小写）或“是”才会执行；其他输入或直接按 Enter 均取消。'
                 ) -join [Environment]::NewLine
                 if (-not (Read-UserConfirmation -Text $migrationConfirmation)) {
                     Show-UserMessage -Text '已取消，未迁移用户文件夹。'

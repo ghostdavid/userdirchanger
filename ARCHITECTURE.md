@@ -1,10 +1,10 @@
 # 当前结构
 
 ## 组件
-- `UserDirChanger.ps1`：版本 `4.0.0`，提供 `Migrate`、`Restore`、`Status` 三种操作，也是目标目录中独立还原工具的来源。
+- `UserDirChanger.ps1`：版本 `4.0.1`，提供 `Migrate`、`Restore`、`Status` 三种操作，也是目标目录中独立还原工具的来源。
 - `Build.ps1`：读取入口版本、校验构建工具并生成对应版本包；成功后删除其他版本目录。交付 EXE 内嵌 `requireAdministrator` 清单。
 - `tools/ps2exe/`：随项目保存的 PS2EXE `1.0.18` 便携构建工具、来源校验记录和许可证，不做全局安装。
-- `userdirchanger-v4.0.0/`：纳入 Git 的唯一交付版本目录，仅包含 `UserDirChanger.exe` 和 `PS2EXE.LICENSE`；项目根目录不保留 EXE，旧版本目录由构建脚本清理。
+- `userdirchanger-v4.0.1/`：纳入 Git 的唯一交付版本目录，仅包含 `UserDirChanger.exe` 和 `PS2EXE.LICENSE`；项目根目录不保留 EXE，旧版本目录由构建脚本清理。
 - `testdata/`：只读参考基线，包含两个 AutoIt 程序、原始部署配置、26 值注册表样本和两个防删除标记，不参与脚本运行。
 - Windows 系统组件：`.NET Registry.CurrentUser` 通过显式可写句柄更新和恢复用户文件夹路径，`reg.exe` 导出完整注册表项，`regedit.exe /S` 导入，`robocopy.exe` 复制目录；PowerShell 终端负责确认、状态、执行过程、错误和结果输出，不依赖图形界面组件。
 
@@ -14,7 +14,7 @@
         ↓
 校验固定磁盘、目录重叠及源路径；已有目标目录允许非空
         ↓
-终端显示变更说明，仅 Y/Yes/是 继续（其他输入取消，无超时） / WhatIf → 权限测试 → 创建恢复脚本和防删除标记
+终端显示变更说明，仅 Y/Yes（不区分大小写）/是 继续（其他输入取消，无超时） / WhatIf → 权限测试 → 创建恢复脚本和防删除标记
         ↓
 导出完整 User Shell Folders，已有备份另存时间戳副本
         ↓
@@ -37,7 +37,7 @@ Robocopy /IS 合并六类目录，/XJ 避免联接点循环；终端显示完整
 ```text
 还原工具优先从自身目录定位备份；主脚本支持显式路径和目标目录
         ↓
-终端显示变更说明，仅 Y/Yes/是 继续（其他输入取消，无超时） / WhatIf → 停止 Explorer
+终端显示变更说明，仅 Y/Yes（不区分大小写）/是 继续（其他输入取消，无超时） / WhatIf → 停止 Explorer
         ↓
 在 %SystemDrive%\Users\%USERNAME% 创建六类默认目录
         ↓
@@ -63,6 +63,8 @@ Build.ps1 读取 UserDirChanger.ps1 的三段式版本
         ↓
 校验成功后删除其他三段式版本目录；最新版本目录纳入 Git
 ```
+
+打包保留 Windows 控制台默认编码，不启用 PS2EXE `-UNICODEEncoding`，确保经 PowerShell 管道捕获的 `reg.exe` 和 Robocopy 日志按原生程序的实际编码解码。
 
 打包入口同时兼容 `$ScriptRoot` 与 `$PSScriptRoot`。EXE 迁移生成独立还原 EXE，脚本迁移生成独立还原脚本。所有确认、状态、执行过程、错误和结果均在终端显示；打包版在交互运行结束时等待 Enter，显式 `-Force` 或输入重定向不等待，失败退出码为 1。
 
